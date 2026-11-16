@@ -2,6 +2,8 @@
 
 Built a working Active Directory domain from scratch on Hyper-V: a headless Windows Server 2022 Core domain controller, a domain-joined Windows 11 client, and remote administration with RSAT. Covers the full stack a Tier 1 / junior sysadmin role touches: domain setup, DNS, OUs, users, groups, Group Policy, a Fine-Grained Password Policy, and everyday help desk tasks.
 
+> Want to reproduce this lab yourself? The step-by-step build guide is in [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Objective
 
 Stand up a real Windows domain and run it end to end, to build and evidence the Active Directory skills that IT support and SOC roles expect. I wanted to do it the way it is done in production rather than the easy way: a GUI-less Server Core DC managed remotely from a client, not a point-and-click server with a desktop. The lab also had to fit an 8 GB host, which shaped several of the design choices below.
