@@ -62,7 +62,7 @@ Note: the signup account is Global Administrator, which is not recommended for d
 2. In **Entra admin**, create a security group (e.g. `IT-Staff`) and add the user as a member. Intune assigns everything through Entra groups.
 3. Assign the user an Intune license: **M365 admin**, Users, click the user, Licenses and apps, tick **Intune**, Save. If it errors about usage location, set the user's usage location first, then assign.
 
-Note on groups: a group containing only a user shows "0 devices, 1 user". That is fine; a policy assigned to a user group applies to the devices that user enrols.
+Note on groups: a group containing only a user shows "0 devices, 1 user". That is fine; a policy assigned to a user group applies to the devices that user enrolls.
 
 ## Step 4: Enable automatic enrollment
 
