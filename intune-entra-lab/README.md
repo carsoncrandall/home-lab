@@ -4,6 +4,8 @@ Set up a cloud-managed Windows device from a Microsoft Intune trial: an Entra ID
 
 > Companion to my [Active Directory (on-prem) lab](../active-directory-lab/README.md): that one covers on-prem identity and management, this one covers the cloud side.
 
+> Want to build this yourself? The step-by-step guide is in [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Objective
 
 I wanted to manage a Windows device entirely from the cloud, the way a lot of companies now do, instead of the on-prem domain approach from my Active Directory lab. The goals are the same, enroll a device, push settings, enforce security, but here it runs through Entra ID and Intune rather than a domain controller and Group Policy. I used the same Windows 11 VM so the contrast between the two approaches is direct.
@@ -43,52 +45,107 @@ Configured the MDM user scope in Entra so that devices joining Entra ID automati
 
 ### 4. Enroll the Windows 11 device
 
-Joined the Windows 11 VM to Entra ID and enrolled it into Intune. Verified the join on the device and confirmed it appeared as a managed device in the Intune admin center. On first sign-in, the cloud account prompted jdoe to set a new password.
+This is the step everything else depends on. From the VM, I used the "Join this device to Microsoft Entra ID" option under Access work or school and signed in as jdoe.
 
-![First sign-in: update your password](images/11b-jdoe-first-signin.png)
+*The join dialog, where you pick Entra ID rather than just adding an account:*
 ![Join this device to Microsoft Entra ID](images/07-entra-join.png)
-![Join confirmation](images/08-join-confirm.png)
+
+*A confirmation of which tenant the device is about to join, a good check that you're connecting to the right place:*
+![Join confirmation showing the tenant](images/08-join-confirm.png)
+
+Because jdoe had only a temporary password, the first sign-in forced a password change before letting her in.
+
+*First sign-in prompting for a new password:*
+![First sign-in: update your password](images/11b-jdoe-first-signin.png)
+
+*The join completed:*
 ![Join success](images/09-join-success.png)
+
+I then verified the join two ways. On the device, `dsregcmd /status` is the authoritative check:
+
+*`AzureAdJoined: YES` (and `DomainJoined: NO`) confirms it's a clean Entra join:*
 ![dsregcmd showing AzureAdJoined: YES](images/10-dsregcmd.png)
+
+*And Access work or school shows the account connected to the tenant:*
 ![Access work or school connected](images/11-work-school-connected.png)
+
+Finally, the device showed up in the Intune admin center as managed, which is the real proof it enrolled, not just joined.
+
+*The VM listed as an enrolled, Intune-managed device:*
 ![Device enrolled in Intune](images/12-device-enrolled.png)
 
 ### 5. Compliance policy (the Intune equivalent of a security baseline)
 
-Created a compliance policy requiring BitLocker, assigned to IT-Staff, and produced a genuine before/after by decrypting then re-encrypting the drive (see Troubleshooting for the BitLocker discovery behind this).
+I created a policy requiring BitLocker and assigned it to IT-Staff. The interesting part was getting a real before/after out of it, which took some digging (the full story is in Troubleshooting below).
 
+*The policy, requiring BitLocker and assigned to IT-Staff:*
 ![Require-BitLocker policy and assignment](images/13-compliance-policy.png)
-![On device: drive FullyDecrypted, ProtectionStatus Off (the before)](images/14b-bitlocker-decrypted.png)
-![Device Non-compliant (BitLocker off)](images/14-noncompliant.png)
-![On device: drive FullyEncrypted, ProtectionStatus On (the after)](images/15b-bitlocker-encrypted.png)
-![Device Compliant (BitLocker on with protection)](images/15-compliant.png)
+
+To create a genuine "non-compliant" starting point, I decrypted the drive on the device:
+
+*On the VM, the drive fully decrypted with protection off, this is the "before":*
+![Drive FullyDecrypted, ProtectionStatus Off](images/14b-bitlocker-decrypted.png)
+
+*And Intune duly flagged the device as non-compliant:*
+![Device Non-compliant](images/14-noncompliant.png)
+
+Then I re-enabled BitLocker properly, with protection on, and synced again:
+
+*On the VM, fully encrypted with protection on, the "after":*
+![Drive FullyEncrypted, ProtectionStatus On](images/15b-bitlocker-encrypted.png)
+
+*Intune flipped the device to compliant:*
+![Device Compliant](images/15-compliant.png)
+
+*The per-policy view confirms it was the Require-BitLocker policy specifically that passed:*
 ![Per-policy compliance: Require-BitLocker Compliant](images/16-compliant-perpolicy.png)
 
 ### 6. Configuration profile (the Intune equivalent of a GPO)
 
 Made a configuration profile that blocks Control Panel and Settings, assigned to IT-Staff. It's the same lockdown I did as a GPO in the AD lab, just done from the cloud instead.
 
+*The profile with the Control Panel restriction enabled and assigned to IT-Staff:*
 ![Configuration profile settings and assignment](images/17-config-profile.png)
+
+*Intune reports the profile applied successfully to the device:*
 ![Profile succeeded on the device](images/18-profile-succeeded.png)
+
+*And on the VM, jdoe gets blocked when she tries to open Control Panel, the on-device proof it actually took effect:*
 ![Control Panel blocked on the device](images/19-controlpanel-blocked.png)
 
 > In the AD lab this was a GPO linked to an OU, checked with `gpresult`. Here it's an Intune profile assigned to an Entra group, checked in the portal and on the device. Same end result, reached a different way.
 
 ### 7. Deploy an app
 
-Added a Microsoft Store app, assigned it as Required to IT-Staff, and confirmed it installed on the device automatically without any manual action on the endpoint.
+Added a Microsoft Store app and assigned it as Required to IT-Staff, so it would push to the device with no action needed on the endpoint itself.
 
+*The app set to Required and assigned to IT-Staff:*
 ![App assigned as Required](images/20-app-assigned.png)
+
+*Intune reports it installed on the device:*
 ![App installed status](images/21-app-installed-portal.png)
+
+*And it's there on the VM, having installed itself without anyone touching the machine:*
 ![App present on the device](images/22-app-on-device.png)
 
 ### 8. Conditional Access (require a compliant device)
 
-Set up a Conditional Access policy that requires a compliant device to reach Office 365, assigned to IT-Staff with my admin account excluded so I couldn't lock myself out. Then tested it: signing in as jdoe from a non-compliant host got blocked, while the compliant enrolled VM went straight through.
+Set up a Conditional Access policy that requires a compliant device to reach Office 365, assigned to IT-Staff with my admin account excluded so I couldn't lock myself out.
 
+*The policy: require a compliant device, targeting Office 365, admin excluded as a safeguard:*
 ![Conditional Access policy details](images/23-ca-policy.png)
+
+Then I tested it. Signing in as jdoe from a non-compliant machine (an incognito browser on my host, not the enrolled VM) got stopped cold:
+
+*The block the user sees, which spells out that only compliant devices are allowed:*
 ![Access blocked from a non-compliant device](images/24-ca-blocked.png)
+
+The sign-in logs tell the same story from the admin side, with both outcomes in one view:
+
+*jdoe allowed from the compliant VM, blocked from the non-compliant host:*
 ![Sign-in logs: allowed from VM, blocked from host](images/25-signin-logs.png)
+
+*And drilling into the blocked sign-in names the policy that stopped it:*
 ![Sign-in detail: Require-Compliant-Device = Failure](images/26-ca-failure-detail.png)
 
 ## Issues and Troubleshooting
