@@ -73,7 +73,7 @@ A detail worth recording: the scoping filter requires the organizational unit's 
 *The configuration healthy, with password hash sync enabled.*
 
 ![Scoping filter set to the IT OU](images/05-scoping-filter.png)
-*The sync scoped to the IT organizational unit. The filter requires the OU's full distinguished name, not just the name `IT`.*
+*The sync scoped to the IT organizational unit. The list shows the OU by its short name; it is added using the full distinguished name, `OU=IT,DC=lab,DC=local`.*
 
 ### Provisioning and verifying the user
 
