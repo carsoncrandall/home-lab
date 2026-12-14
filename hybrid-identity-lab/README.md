@@ -2,7 +2,7 @@
 
 This lab connects an on-premises Active Directory domain to Microsoft Entra ID so that an account created on-prem can sign in to Microsoft 365 with the same password. It uses Microsoft Entra Cloud Sync to provision the user to the cloud and password hash sync to carry the credential, which is the core of hybrid identity.
 
-It builds directly on two earlier labs in this repo: the on-prem [Active Directory lab](../active-directory-lab) that stood up the `lab.local` domain, and the [Intune / Entra ID lab](../intune-entra) that set up the cloud tenant. This lab is where the two sides meet.
+It builds directly on two earlier labs in this repo: the on-prem [Active Directory lab](../active-directory-lab) that stood up the `lab.local` domain, and the [Intune / Entra ID lab](../intune-entra-lab) that set up the cloud tenant. This lab is where the two sides meet.
 
 For the reproducible step-by-step version of this build, see the [build guide](BUILD-GUIDE.md).
 
@@ -120,4 +120,4 @@ Future work: complete the device join with more resource headroom, giving the do
 ## Related labs
 
 - [Active Directory lab](../active-directory-lab): the on-prem `lab.local` domain this lab syncs from.
-- [Intune / Entra ID lab](../intune-entra): the cloud tenant and endpoint management this lab connects to.
+- [Intune / Entra ID lab](../intune-entra-lab): the cloud tenant and endpoint management this lab connects to.
