@@ -2,7 +2,7 @@
 
 Set up a cloud-managed Windows device from a Microsoft Intune trial: an Entra ID tenant, a Windows 11 device enrolled into Intune, and the device managed with compliance policies, a configuration profile, app deployment, and Conditional Access. It's the cloud counterpart to my on-prem Active Directory lab, so the write-up points out the parallels as they come up (Group Policy on-prem vs Intune policies in the cloud).
 
-> Companion to my [Active Directory (on-prem) lab](../active-directory-lab/README.md): that one covers on-prem identity and management, this one covers the cloud side.
+> Companion to my [Active Directory (on-prem) lab](../active-directory-lab/README.md): that one covers on-prem identity and management, this one covers the cloud side. The two are brought together in my [Hybrid Identity lab](../hybrid-identity-lab/README.md).
 
 > Want to build this yourself? The step-by-step guide is in [BUILD-GUIDE.md](BUILD-GUIDE.md).
 
@@ -164,7 +164,7 @@ The sign-in logs tell the same story from the admin side, with both outcomes in 
 
 **Cause:** the Windows 11 VM was still joined to the on-prem `lab.local` domain from the Active Directory lab. Windows hides the standard Entra join option on a device already joined to an AD domain.
 
-**Resolution:** left the on-prem domain (returned the VM to a workgroup, after confirming a local admin account for re-entry), rebooted, and the Entra join link reappeared. Planned to rejoin for a hybrid-join scenario in a later lab.
+**Resolution:** left the on-prem domain (returned the VM to a workgroup, after confirming a local admin account for re-entry), rebooted, and the Entra join link reappeared. Planned to rejoin for a hybrid-join scenario in a later lab, now my [Hybrid Identity lab](../hybrid-identity-lab/README.md).
 
 ### BitLocker reported Compliant while appearing off
 
