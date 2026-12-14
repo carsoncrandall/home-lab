@@ -10,4 +10,4 @@ A set of hands-on labs building and documenting IT and cybersecurity skills.
 | [Intune / Entra ID: Cloud Endpoint Management](intune-entra-lab/README.md) | Entra ID, Intune, MDM enrollment, compliance, configuration profiles, Conditional Access |
 | [Hybrid Identity: On-Prem AD to Entra ID with Cloud Sync](hybrid-identity-lab/README.md) | Entra Cloud Sync, password hash sync, UPN suffix routing, provisioning agent, gMSA, hybrid join troubleshooting |
 
-The last three labs form a set: Active Directory covers on-prem identity and management, Intune / Entra ID covers the cloud equivalent, and Hybrid Identity connects the two.
+The last three labs form a set: **Active Directory** covers on-prem identity and management, **Intune / Entra ID** covers the cloud equivalent, and **Hybrid Identity** connects the two.
