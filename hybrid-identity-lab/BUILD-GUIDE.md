@@ -2,7 +2,7 @@
 
 Reproducible steps to connect an on-premises Active Directory domain to Microsoft Entra ID with Entra Cloud Sync, so an on-prem account can sign in to the cloud with its on-prem password via password hash sync.
 
-Pair this with the [README](README.md), which is the narrative write-up with screenshots. This build continues the [Active Directory lab](../active-directory-lab) and the [Intune / Entra ID lab](../intune-entra).
+Pair this with the [README](README.md), which is the narrative write-up with screenshots. This build continues the [Active Directory lab](../active-directory-lab) and the [Intune / Entra ID lab](../intune-entra-lab).
 
 ## Prerequisites
 
@@ -110,5 +110,5 @@ In the Entra admin center, under Cloud sync.
 ## Related labs
 
 - [Active Directory lab](../active-directory-lab): the on-prem `lab.local` domain this lab syncs from.
-- [Intune / Entra ID lab](../intune-entra): the cloud tenant and endpoint management this lab connects to.
+- [Intune / Entra ID lab](../intune-entra-lab): the cloud tenant and endpoint management this lab connects to.
 - [Hybrid Identity README](README.md): the narrative write-up with screenshots.
