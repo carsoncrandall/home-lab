@@ -3,6 +3,7 @@
 Built a working Active Directory domain from scratch on Hyper-V: a headless Windows Server 2022 Core domain controller, a domain-joined Windows 11 client, and remote administration with RSAT. Covers the full stack a Tier 1 / junior sysadmin role touches: domain setup, DNS, OUs, users, groups, Group Policy, a Fine-Grained Password Policy, and everyday help desk tasks.
 
 > Want to reproduce this lab yourself? The step-by-step build guide is in [BUILD-GUIDE.md](BUILD-GUIDE.md).
+> Part of a three-lab identity set: this on-prem lab, its cloud counterpart the [Intune / Entra ID lab](../intune-entra-lab/README.md), and the [Hybrid Identity lab](../hybrid-identity-lab/README.md) that connects the two.
 
 ## Objective
 
